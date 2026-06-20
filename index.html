@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بنك الأسئلة الشامل - صيانة الحاسب الآلي</title>
+    <style>
+      :root {
+        --primary-color: #4a148c;
+        --primary-light: #7c43bd;
+        --bg-color: #f5f5f7;
+        --card-bg: #ffffff;
+        --text-color: #333333;
+        --text-muted: #666666;
+        --accent-color: #d32f2f;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-light)
+        );
+        color: white;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .section-title {
+        color: var(--primary-color);
+        margin: 35px 0 20px 0;
+        border-right: 5px solid var(--primary-light);
+        padding-right: 15px;
+        font-size: 1.5rem;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .question-text {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--text-color);
+        flex: 1;
+      }
+
+      .toggle-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: bold;
+        white-space: nowrap;
+        transition: var(--transition);
+      }
+
+      .toggle-btn:hover {
+        background-color: var(--primary-light);
+      }
+
+      .toggle-btn.active {
+        background-color: var(--accent-color);
+      }
+
+      .answer-container {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+      }
+
+      .answer-content {
+        padding-top: 15px;
+        margin-top: 15px;
+        border-top: 1px dashed #e0e0e0;
+        color: #2e7d32;
+        font-size: 1.05rem;
+        font-weight: 500;
+      }
+
+      .answer-content ul,
+      .answer-content ol {
+        padding-right: 25px;
+        margin-top: 10px;
+      }
+
+      .answer-content li {
+        margin-bottom: 8px;
+        color: var(--text-color);
+      }
+
+      .answer-content strong {
+        color: var(--primary-color);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 0.95rem;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid #ccc;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: right;
+      }
+
+      th {
+        background-color: #f2f2f2;
+        color: var(--primary-color);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 60px;
+        padding: 25px;
+        border-top: 1px solid #e0e0e0;
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      footer strong {
+        color: var(--primary-color);
+      }
+
+      .note {
+        background-color: #fff3e0;
+        border-right: 4px solid #ffb74d;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 0.95rem;
+        color: #e65100;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>بنك الأسئلة الشامل والمطور</h1>
+        <p>مقرر صيانة الحاسب الآلي - تغطية شاملة ودقيقة لكافة أنماط الأسئلة</p>
+      </header>
+
+      <h2 class="section-title">
+        أولاً: أسئلة القسم العام (الأهمية، الأدوار، الفوائد، والأنواع)
+      </h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س1: علل: تعتبر الصيانة العامل الرئيسي في خفض تكاليف المتطلبات
+            المادية لأي منشأة؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: لأن الصيانة توفر الوقت والجهد والمال، وتعمل على حماية الجهاز
+            وإطالة عمره الافتراضي بناءً على مبدأ "الوقاية خير من العلاج".
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س2: علل: يُفضل تفعيل خيار Quick Boot وجعله (Enable) بعد نجاح الإقلاع
+            الأول؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">الجواب: من أجل تسريع إقلاع الحاسب.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س3: علل: يُفضل عدم تفعيل خيار Quick Boot في الإقلاع الأول للحاسب؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: من أجل اختبار الأجهزة والتجهيزات المرتبطة.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س4: علل: قد يلجأ الفني إلى تعطيل خيار CPU L1 & L2 Cache في البيوس؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: من أجل إنقاص أداء المعالج عند التعامل مع تجهيزات منخفضة
+            الأداء مثل (مكنات التطريز والتقطيع والتحكم).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س5: ما فائدة تفعيل تقنية SMART For Hard Disks؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: تمكن القرص الصلب (HDD) من مراقبة كل فعالياته (نسخ، حذف، نقل،
+            تهيئة) لإخبار المستخدم بضرورة نسخ البيانات عند وجود مشكلة في القرص.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س6: علل: لماذا تحتاج الذاكرة الديناميكية (DRAM) إلى إعادة شحن دائم؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: لأنها تخزن الداتا في وحدات إلكترونية عبارة عن (ترانزستورات)،
+            وحتى تستطيع الاحتفاظ بالمعلومات تحتاج للشحن المستمر.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س7: علل: لماذا لا تحتاج الذاكرة الستاتيكية (SRAM) إلى إعادة شحن؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: لأنها تخزن الداتا بوحدات إلكترونية هي (السويتشات).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س8: علل: ترتفع أسعار عقود الصيانة الشاملة لقطع الغيار نسبياً مقارنة
+            بالغير شاملة؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: لأن الشركة تتحمل فيها أعباء الصيانة (الدورية والوقائية
+            والعلاجية مع تبديل قطع الغيار) دون تحمل الجهة أي أعباء إضافية.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س9: علل: تعتبر الحرارة الناتجة عن المعالج من الأمور المهمة والمحددة
+            لأدائه؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            الجواب: لأن المعالجات تختلف في استهلاكها للطاقة الكهربائية،
+            والاستهلاك العالي ينتج حرارة تؤثر مباشرة على الأداء.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س10: ما هي الأمور والأسئلة التي يجب عليك كفني صيانة حاسب آلي الإلمام
+            بها في واقع العمل؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>كيفية التعامل مع مستخدم الجهاز.</li>
+              <li>كيفية التعامل مع واقع العمل في المجال.</li>
+              <li>
+                ما هي الأعمال المنتظرة منك في حالة قيامك بأحد الأدوار كفني صيانة
+                حاسب.
+              </li>
+              <li>
+                ما أهمية أن تلم بعقود الصيانة، أنواعها، وكيفية التعامل معها.
+              </li>
+              <li>
+                ما الدور الذي يلعبه الدعم الفني في حل مشاكل العملاء، وما الدور
+                (الأثر السلبي) الذي يسببه عدم تجاوب مسؤولي الدعم معهم.
+              </li>
+              <li>كيفية كتابة التقارير عن حالة أجهزة الحاسب الآلي وملحقاته.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س11: اذكر فوائد صيانة الحاسب الآلي مع الشرح؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ul>
+              <li>
+                <strong>1. الجودة:</strong> جودة آلية العمل والأداء في الصيانة
+                تؤدي إلى بيئة عمل مساعدة للإبداع في مختلف أعمال المنظمة.
+              </li>
+              <li>
+                <strong>2. توفير الوقت:</strong> عندما يكون وقت عطل الجهاز أقل،
+                يوفر ذلك وقتاً لإنجاز أعمال أكثر وزيادة الإنتاجية.
+              </li>
+              <li>
+                <strong>3. تفادي الأعطال:</strong> تتيح الصيانة الدورية إمكانية
+                اكتشاف الأخطاء قبل حدوثها وتفاديها.
+              </li>
+              <li>
+                <strong>4. حفظ وأمان:</strong> تشمل أعمال النسخ الاحتياطي
+                للبيانات بشكل دوري (يومي وأسبوعي)، وتشتمل على خطط لاستراتيجيات
+                أمان بوضع الجدار الناري ومكافحات البرمجيات الضارة مستقلة أو على
+                الشبكة.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س12: اشرح أنواع صيانة الحاسب الثلاثة من حيث توقيت عملها وإجراءاتها؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                <strong>صيانة وقائية:</strong> ما يؤقت عملها في البداية عند
+                تهيئة الجهاز، وأهميتها للحفاظ على سلامة الجهاز وتهيئة لمكافحة أي
+                ضرر قد يلحق به.
+              </li>
+              <li>
+                <strong>صيانة علاجية:</strong> ما يؤقت عند حدوث المشكلة، ويتم
+                فيها استقبال المشكلة وتشخيصها وجمع بياناتها ثم إجراء الحلول
+                ومعالجتها.
+              </li>
+              <li>
+                <strong>صيانة دورية:</strong> تعين بشكل مؤقت دوري، بحيث يتم
+                التأكد من سلامة الجهاز وبرمجياته ووضعه الأمني.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س13: ما هي العوامل المؤثرة في التخطيط لصيانة الحاسب؟ اشرحها
+            بالتفصيل؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ul>
+              <li>
+                <strong>1. عامل المؤقت (الوقت):</strong> هو المدة الزمنية
+                المستغرقة لإجراء عملية الصيانة، وتختلف باختلاف نوع الإجراء
+                (مثال: تختلف المدة الزمنية لحصر الأجهزة عن حل مشكلة كرت الصوت).
+              </li>
+              <li>
+                <strong>2. عامل الأولوية:</strong> يؤثر مباشرة على عملية
+                الصيانة، حيث تختلف الأولوية بحسب أهمية الجهاز (مثال: جهاز الخادم
+                في الشبكة الذي بتعطله يتعطل قسم كامل، له أولوية أعلى من جهاز أحد
+                المستخدمين).
+              </li>
+              <li>
+                <strong>3. عامل المخاطر:</strong> يهتم بمدى خطورة عدم إجراء
+                الصيانة، وما هي الأدوات الآمنة لأداء العمل بالشكل الصحيح.
+              </li>
+              <li>
+                <strong>4. عامل المتطلبات:</strong> الخاص بإيجاد متطلبات إجراء
+                الصيانة (سواءً مادية أو برمجية) ويعني أيضاً إيجاد البدائل
+                والحلول لهذه المتطلبات.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س14: ما هي الخطوات الخمس (5) لتنفيذ الصيانة المنتظمة؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>اتباع الخطة في عملية الصيانة الدورية.</li>
+              <li>
+                التنسيق المسبق مع المستخدمين "العملاء" لعمل الصيانة الدورية
+                لأجهزتهم.
+              </li>
+              <li>تجهيز الأدوات والمستلزمات الخاصة لعمل الصيانة الدورية.</li>
+              <li>إجراء عمل الصيانة الدورية لجهاز العميل.</li>
+              <li>توثيق جميع ما تم خلال أداء الصيانة الدورية.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        ثانياً: قسم الدعم الفني ومزود خدمة الإنترنت (ISP)
+      </h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س15: ما هي مستويات الدعم الفني الثلاثة عند مزود خدمة الإنترنت (ISP)؟
+            واشرح دور كل مستوى؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ul>
+              <li>
+                <strong>المستوى الأول:</strong> يستقبل المشكلة ويشخصها ويحاول حل
+                المشاكل العامة.
+              </li>
+              <li>
+                <strong>المستوى الثاني:</strong> يستقبل تقرير عن حالة المشكلة
+                والتشخيص الأولي لها من المستوى الأول، ويحاول الحل بتقنيات أعلى
+                وبطرق متخصصة.
+              </li>
+              <li>
+                <strong>المستوى الثالث:</strong> يستقبل تقرير عن حالة المشكلة
+                والتشخيص المتخصص لها من المستوى الثاني، ويزور العميل ويحل
+                المشكلة أو يستبدل الجهاز.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س16: تتبع بالخطوات (سيناريو) ما يحدث في كل مستوى من مستويات الدعم
+            الفني في الحالتين: (تم حل المشكلة / لم يتم حل المشكلة)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ul>
+              <li>
+                <strong>في المستوى الأول:</strong>
+                <ul>
+                  <li>
+                    إذا تم حل المشكلة &larr; توثيق الحلول، كتابة التقارير، إغلاق
+                    طلب العميل.
+                  </li>
+                  <li>إذا لم يتم حل المشكلة &larr; تحول إلى المستوى الثاني.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>في المستوى الثاني:</strong>
+                <ul>
+                  <li>
+                    إذا تم حل المشكلة &larr; توثيق الحلول، كتابة التقارير، إغلاق
+                    طلب العميل.
+                  </li>
+                  <li>إذا لم يتم حل المشكلة &larr; تحول إلى المستوى الثالث.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>في المستوى الثالث:</strong>
+                <ul>
+                  <li>
+                    إذا تم حل المشكلة &larr; توثيق الحلول، كتابة التقارير، إغلاق
+                    طلب العميل.
+                  </li>
+                  <li>
+                    إذا لم يستطع حل المشكلة &larr; يتم الاستعانة بخبرات خارجية
+                    لحل المشكلة.
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س17: ارسم المخطط التدفقي الكامل الذي يوضح مستويات الدعم الفني عند
+            (ISP)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب الفني:</strong> مراجعة المخطط التدفقي المعتمد بالملف.
+            <div class="note">
+              ملاحظة للمذاكرة: قم بنقل المخطط الصندوقي الموجود في الصورة بدقة،
+              مع كتابة الأسهم والخيارات "تم الحل" و "لم يتم الحل" لكل مستوى.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">ثالثاً: قسم التقارير الفنية وعقود الصيانة</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س18: عرّف التقرير الفني، وما هي الأسس الأربعة التي يقوم عليها؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>التعريف:</strong> هو عرض الخصائص التي يشتمل عليها موضوع ما
+            أو مشكلة معينة، وهو وثيقة تتضمن دراسة لحالة أو مشكلة معينة بهدف
+            إعطاء المعلومات والنتائج وتقديم الآراء والتوصيات والأفكار.<br /><br />
+            <strong>أسسه الأربعة:</strong> 1. الدقة، 2. الإيجاز، 3. الوضوح، 4.
+            الشمولية.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س19: اذكر أهمية التقارير (فوائد استخدامها إدارياً وفنياً)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                الحصول على معلومات حقيقية تفيد في التخطيط للمستقبل (عن طريق
+                البيانات الإحصائية والاقتراحات والتوصيات).
+              </li>
+              <li>
+                المساعدة في التنسيق بين الجهات ذات العلاقة لتحقيق الترابط
+                والتكامل.
+              </li>
+              <li>
+                مساعدة إدارات الرقابة الإدارية لاكتشاف المعلومات والانحرافات في
+                الإدارات التي تشرف عليها.
+              </li>
+              <li>
+                تكوين قاعدة معلومات يمكن الرجوع إليها في حالة الحوادث الطارئة
+                والأعطال المفاجئة وتحليل أسبابها لتلافيها مستقبلاً.
+              </li>
+              <li>
+                الاستفادة منها في التقويم المرحلي والنهائي لبعض العمليات
+                الإنتاجية قصيرة وطويلة الأجل.
+              </li>
+              <li>
+                تعتبر مرجعاً يعتمد عليه في عمليات التطوير لكل مجالات العمل
+                الإدارية والفنية.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س20: ما هي مجالات التقرير (المصادر والمناسبات التي يُكتب عنها
+            تقرير)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                الخبرات التي مر بها الإنسان في حياته العملية أو فترة تدريب
+                سابقة.
+              </li>
+              <li>البرامج التي يحضرها الإنسان أو يسمع إليها.</li>
+              <li>الاجتماعات وما يطرح فيها من آراء ومقترحات.</li>
+              <li>
+                الزيارات للمؤسسات المختلفة (صناعية، اقتصادية، تعليمية، شركات،
+                وغيرها).
+              </li>
+              <li>
+                الموضوعات المنشورة في الصحف والمجلات ذات الأهمية لمجال العمل.
+              </li>
+              <li>المهرجانات والاحتفالات والمناسبات.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س21: عدد أنواع التقارير الفنية من حيث المضمون فقط؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>التقرير الإخباري الفني.</li>
+              <li>التقرير الإحصائي.</li>
+              <li>التقرير الإشرافي.</li>
+              <li>التقرير التحريري.</li>
+              <li>التقرير التفسيري.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س22: عرّف عقود الصيانة، وقارن بين نوعيها من حيث (المفهوم، التكاليف،
+            والمستثنيات)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>التعريف:</strong> هي عقود توقع بين شركة الحاسب وبعض الجهات
+            (مؤسسات، مصانع، مصالح حكومية) بمقتضاها تتحمل الشركة أعباء صيانة
+            الحاسب وملحقاته لمدة محددة.<br /><br />
+            <strong>المقارنة:</strong>
+            <table>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>عقود صيانة شاملة قطع الغيار</th>
+                <th>عقود صيانة غير شاملة قطع الغيار</th>
+              </tr>
+              <tr>
+                <th>المفهوم والإجراءات</th>
+                <td>
+                  تتحمل الشركة أعباء الصيانة (دورية وقائية - علاجية مع تبديل قطع
+                  الغيار).
+                </td>
+                <td>
+                  تتحمل الشركة أعباء الصيانة (دورية - وقائية - علاجية) فقط.
+                </td>
+              </tr>
+              <tr>
+                <th>التكاليف والأسعار</th>
+                <td>
+                  تتميز بـ <strong>ارتفاع أسعارها نسبياً</strong>، ولا تتحمل
+                  الجهة أي أعباء إضافية سوى مستحقات العقد.
+                </td>
+                <td>
+                  تتميز بـ <strong>انخفاض أسعارها نسبياً</strong>، وتتحمل الجهة
+                  أو المصلحة ثمن قطع الغيار المطلوبة.
+                </td>
+              </tr>
+              <tr>
+                <th>المستثنيات</th>
+                <td>لا تشمل المستهلكات مثل (الأحبار والأسطوانات).</td>
+                <td>
+                  قطع الغيار بالكامل مستثناة وتدفع قيمتها المنشأة المستفيدة.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">رابعاً: مكونات الحاسب ووحدات القياس</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س23: أكمل الفراغات أو اختر الإجابة الصحيحة بما يناسب وحدات القياس؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <ol>
+              <li>البت BIT هو نظام الترقيم الثنائي (0,1).</li>
+              <li>البايت BYTE يتكون من 8 بت.</li>
+              <li>
+                الكيلو بايت يساوي 1024 بايت.
+                <span style="color: #c62828; font-size: 0.9rem"
+                  >*(ملاحظة: وردت بالملف 1024 بت والمقصود العلمي بايت ولكن التزم
+                  بنص ملفك إن كان الدكتور حرفياً)*</span
+                >
+              </li>
+              <li>الميغا بايت تساوي 1024 كيلو بايت.</li>
+              <li>الغيغا بايت تساوي 1024 ميغا بايت.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س24: صنّف المكونات المادية التالية حسب وظيفتها (إدخال، إخراج،
+            معالجة، حفظ دائم، حفظ مؤقت)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <ul>
+              <li><strong>الشاشة، الطابعة، السماعات:</strong> وحدات إخراج.</li>
+              <li>
+                <strong>لوحة المفاتيح، الماوس، الميكروفون:</strong> وحدات إدخال.
+              </li>
+              <li><strong>المعالج:</strong> وحدات معالجة.</li>
+              <li><strong>القرص الصلب (HDD):</strong> وحدات حفظ دائمة.</li>
+              <li><strong>ذاكرة RAM:</strong> وحدات حفظ مؤقتة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س25: ما هو تعريف المكونات البرمجية SOFTWARE؟ واذكر أنواعها الأربعة
+            التي وردت بالملف؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>التعريف:</strong> هي مجموعة من التعليمات والأوامر التي توجه
+            الهاردوير لمهمة معينة.<br /><br />
+            <strong>أنواعها الأربعة:</strong> 1. أنظمة التشغيل، 2. البرامج
+            التطبيقية، 3. برامج تعريف الأجهزة، 4. لغات البرمجة.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">س26: اذكر مهام نظام التشغيل (4 مهام)؟</div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>إدارة المكونات المادية.</li>
+              <li>إدارة الملفات.</li>
+              <li>بيئة لعمل البرامج.</li>
+              <li>إدارة الشبكة والأمن.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        خامساً: اللوحة الأم (Motherboard) ومولد نبضات الساعة
+      </h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س27: ما هي اللوحة الأم؟ وما هي وظائفها الأساسية؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong> هي العمود الفقري لجهاز الحاسب، وهي لوحة
+            إلكترونية تحتوي على مآخذ متعددة لتوصيل جميع أجزاء الحاسب باللوحة
+            وتوصيل الأجزاء مع بعضها، وتقوم بتنظيم العمل ونقل البيانات فيما
+            بينها، وتوفر الطاقة للأجهزة المختلفة وتنظم عملية إمدادات الطاقة حسب
+            الاحتياجات المختلفة، ولها أشكال مختلفة.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س28: عدد مكونات اللوحة الأم الستة (6) الواردة في الملف؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>طقم الرقاقات chipsets.</li>
+              <li>شقوق الذاكرة Memory Slots.</li>
+              <li>وحدة المعالجة المركزية Center Processor Unit.</li>
+              <li>شريحة البيوس BIOS.</li>
+              <li>بطارية كيموس CMOS Battery.</li>
+              <li>موصلات الطاقة Power Connectors.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س29: ما هي وظيفة مولدات نبضات الساعة SYSTEM CLOCK؟ وكيف تتعامل
+            المكونات المختلفة مع إشاراتها؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الوظيفة:</strong> التنسيق والتزامن للأنشطة التي تحصل داخل
+            اللوحة الأم.<br /><br />
+            <strong>تعامل المكونات:</strong>
+            <ul>
+              <li>
+                أحياناً يكون المكون أعلى أداءً من إشارات الـ system clock وينفذ
+                أكثر من نشاط في الإشارة الواحدة (مثل المعالج).
+              </li>
+              <li>يمكن أن يكون المكون أبطأ منها.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        سادساً: المعالجات (CPUs)، التقنيات والرسومات
+      </h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س30: ما هي الأمور الأربعة (4) التي تختلف فيها المعالجات فيما بينها؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                <strong>السرعة:</strong> تحدد أقصى أداء يمكن أن يصل إليه الحاسب
+                (وعلى المكونات الأخرى أن تجاري سرعة المعالج ليتحسن الأداء ككل).
+              </li>
+              <li>
+                <strong>تشغيل البرمجيات:</strong> المعالجات السريعة تشغل برمجيات
+                لا تستطيع المعالجات البطيئة تشغيلها.
+              </li>
+              <li>
+                <strong>استهلاك الطاقة والحرارة:</strong> تختلف باستهلاك الطاقة
+                الكهربائية وبالتالي إنتاج الحرارة التي تحدد أداء المعالج.
+              </li>
+              <li>
+                <strong>التوافق:</strong> التوافق بين اللوحة الأم والمعالج، لذا
+                يجب الانتباه لتوفر الدعم المتبادل بينهما عند التغيير.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س31: قارن بين عائلات معالجات Intel الأربعة من حيث الأداء ومجال
+            الاستخدام؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ul>
+              <li>
+                <strong>CELERON:</strong> تقنية منخفضة الأداء، تستخدم من أجل
+                المهام المكتبية والإنترنت.
+              </li>
+              <li>
+                <strong>PENTIUM:</strong> تقنية أكثر احترافية (لمعالجة الصور
+                والأفلام والمونتاج).
+              </li>
+              <li><strong>CORE:</strong> تقنية أكثر احترافية فخمة الأداء.</li>
+              <li>
+                <strong>ATOM:</strong> منزلية منخفضة الأداء، أقل استهلاك للطاقة
+                (تستهلك 0.8 وات فقط، بينما تستهلك باقي المعالجات 150 وات).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س32: اشرح التقنيات والعمليات التالية مع الاستعانة بالرسم: (Pentium
+            HT, Dual Core, Extreme)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الشرح الفني الدقيق:</strong>
+            <ol>
+              <li>
+                <strong>PENTIUM HT (الناقلية المضاعفة):</strong> تعني أن المعالج
+                يستطيع أن يتعامل مع أمرين (Thread 1 & Thread 2) في نفس الوقت.
+                <span style="color: #666"
+                  >*(انظر الرسمة الأولى والثانية في الملف لحالات تمرير
+                  البيانات)*</span
+                >.
+              </li>
+              <li>
+                <strong>Dual Core:</strong> تقنية تسمح بوجود نواتين حقيقيتين،
+                وكل نواة تمرر مساراً واحداً (One Thread).
+                <span style="color: #666">*(انظر الرسمة الثالثة بالملف)*</span>.
+              </li>
+              <li>
+                <strong>Extreme:</strong> تقنية فائقة يتم فيها مضاعفة الكاش
+                (Cache)، وتسريع الناقل الأمامي (FSB) الذي يصل بين المعالج
+                واللوحة الأم، ويوجد منها ما يعمل بتقنية HT (حيث يظهر بالرسم 4
+                مسارات Thread 1, 2, 3, 4).
+                <span style="color: #666">*(انظر الرسمة الرابعة بالملف)*</span>.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س33: كيف يتعامل المعالج مع نبضات الساعة حسب أجياله المختلفة؟ (مقارنة
+            بين أجيال المعالجات و AMD)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong> بزيادة عدد النبضات في الثانية تزيد سرعة
+            المعالج، ويتعامل معها كالتالي:
+            <ol>
+              <li>
+                <strong>الجيل الثالث:</strong> يتعامل وفق نظام SDR فيستجيب مرة
+                واحدة عند كل نبضة.
+              </li>
+              <li>
+                <strong>الجيل الرابع وما فوق:</strong> يتعامل وفق نظام QDR
+                فيستجيب أربع مرات عند كل نبضة (بنبضة واحدة ينفذ 4 أوامر).
+              </li>
+              <li>
+                <strong>معالجات AMD:</strong> تـتعامل وفق نظام DDR فتستجيب مرتين
+                عند كل نبضة.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س34: قارن في جدول بين الذاكرة الستاتيكية (SRAM) والديناميكية (DRAM)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجدول التفصيلي:</strong>
+            <table>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>الذاكرة الستاتيكية (SRAM)</th>
+                <th>الذاكرة الديناميكية (DRAM)</th>
+              </tr>
+              <tr>
+                <th>وحدات التخزين الإلكترونية</th>
+                <td>السويتشات</td>
+                <td>الترانزستورات</td>
+              </tr>
+              <tr>
+                <th>الحاجة لإعادة الشحن</th>
+                <td>لا تحتاج إلى إعادة شحن</td>
+                <td>تحتاج إلى إعادة شحن دائم للاحتفاظ بالمعلومات</td>
+              </tr>
+              <tr>
+                <th>السرعة والتكلفة</th>
+                <td>أسرع ولكنها باهظة الثمن</td>
+                <td>أبطأ وأقل تكلفة</td>
+              </tr>
+              <tr>
+                <th>مكان التواجد المذكور</th>
+                <td>موجودة في المعالج كذاكرة كاش</td>
+                <td>الرامات الأساسية (RAM)</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        سابعاً: نظام الإدخال والإخراج الأساسي (BIOS) ووظائفه
+      </h2>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س35: ما هو البيوس BIOS؟ وما هو تصنيفه البرمجي؟ وكيف يتم الدخول إليه؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>التعريف:</strong> أخذت الكلمة من الإنجليزية وتعد اختصاراً لـ
+            (Basic Input Output System)، وهو برنامج تشغيل أولي، وعبارة عن برنامج
+            مخزن على شريحة باللوحة الأم يقوم بفحص جميع أجهزة الإدخال والإخراج
+            والأجهزة المتصلة باللوحة الأم.<br /><br />
+            <strong>تصنيفه:</strong> هو أحد أنواع الـ Firmware وأشهرها.<br /><br />
+            <strong>طريقة الدخول:</strong> بالضغط في أغلب الأجهزة على زر (Delete
+            أو F2) أثناء بداية تشغيل الكمبيوتر.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س36: ماذا يحدث عند قيام البيوس بالفحص ووجود خطأ أو جهاز غير مقروء؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong> يطلق الجهاز صفارة، أو تظهر شاشة سوداء.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س37: ما هي وظائف البيوس الست الأساسية المذكورة في نص الملف؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>ضبط الساعة والتاريخ.</li>
+              <li>
+                ضبط إعدادات الإقلاع وتحديد أولويات وأفضلية التشغيل للمستخدم.
+              </li>
+              <li>التحكم في سرعة المعالج والرامات.</li>
+              <li>إغلاق فتحات الـ USB.</li>
+              <li>
+                إجراء فحص التشغيل الذاتي (P.O.S.T) للتأكد من عدم وجود مشاكل في
+                مكونات التشغيل.
+              </li>
+              <li>احتواء برامج تشغيل البيوس نفسها.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س38: اشرح بالتفصيل الخيارات الأربعة الرئيسية لواجهة البيوس الأولى
+            وما تحتويه كل قائمة؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                <strong>Standard CMOS Features:</strong> يحتوي على إعدادات ضبط
+                التاريخ والوقت، وعرض تجهيزات التخزين المرتبطة، بالإضافة إلى خيار
+                Floppy وضبط تفحص التجهيزات عند الإقلاع.
+              </li>
+              <li>
+                <strong>Advanced BIOS Features:</strong> يحتوي على إعدادات ضبط
+                تسلسل الإقلاع، وضبط مرحلة الفحص الذاتي P.O.S.T، وميزة الـ
+                S.M.A.R.T وغيرها.
+              </li>
+              <li>
+                <strong>Power Management Features:</strong> يحتوي على إعدادات
+                ضبط إدارة الطاقة والتي تتحكم بإيقاف وتشغيل الحاسب، وكيفية إيقاظ
+                الحاسب عن طريق (Modem, Mouse, KeyBoard).
+              </li>
+              <li>
+                <strong>Pnp/Pci Configurations:</strong> يحتوي على إمكانية تقوية
+                منافذ PCI على حساب باقي المنافذ المرتبطة إلى الجسر الجنوبي ICH.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="question-text">
+            س39: اذكر واشرح العمليات الأربعة التي تتم في الواجهة الثانية للبيوس
+            والمسماة (ADVANCED BIOS FEATURES)؟
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)">
+            إظهار الحل
+          </button>
+        </div>
+        <div class="answer-container">
+          <div class="answer-content">
+            <strong>الجواب:</strong>
+            <ol>
+              <li>
+                <strong>Quick Boot:</strong> يقوم بتسريع إقلاع الحاسب حيث يتخطى
+                اختبار بعض التجهيزات (يُفعّل Enable بعد نجاح الاختبار الأول).
+              </li>
+              <li>
+                <strong>Boot Device Select:</strong> لتحديد جهاز الإقلاع الأولي
+                (يوضع الوضع الافتراضي CD/DVD أولاً عند التجهيز الأولي، ثم يُحول
+                إلى IDE القرص الصلب عند الانتهاء).
+              </li>
+              <li>
+                <strong>SMART For Hard Disks:</strong> تقنية تمكن الـ HDD من
+                مراقبة فعالياته (نسخ، حذف، نقل، تهيئة) لإخبار المستخدم بضرورة
+                نسخ البيانات عند وجود خطر أو مشكلة.
+              </li>
+              <li>
+                <strong>CPU L1 & L2 Cache:</strong> تمكين ذواكر الكاش لرفع
+                الأداء (وهو الوضع الافتراضي)، أو تعطيله لإنقاص أداء المعالج عند
+                التعامل مع تجهيزات منخفضة الأداء كآلات التحكم والتطريز.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Concept and Design by <strong>Hamza Omar</strong> &copy; 2026
+      </footer>
+    </div>
+
+    <script>
+      function toggleAnswer(button) {
+        const card = button.closest(".card");
+        const container = card.querySelector(".answer-container");
+
+        if (button.classList.contains("active")) {
+          container.style.maxHeight = "0px";
+          button.classList.remove("active");
+          button.textContent = "إظهار الحل";
+        } else {
+          // غلق أي إجابة أخرى مفتوحة مسبقاً (إضافة لمسة احترافية)
+          document.querySelectorAll(".toggle-btn.active").forEach((btn) => {
+            if (btn !== button) {
+              btn.click();
+            }
+          });
+
+          container.style.maxHeight = container.scrollHeight + "px";
+          button.classList.add("active");
+          button.textContent = "إخفاء الحل";
+        }
+      }
+    </script>
+  </body>
+</html>
